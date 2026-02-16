@@ -13,10 +13,83 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const siteUrl = "https://md2tg.projectstain.dev";
+const siteName = "md2tg";
+const title = "Markdown to Telegram Converter — Convert MD to MarkdownV2 Online";
+const description =
+  "Free online markdown to Telegram converter. Instantly convert standard Markdown to Telegram MarkdownV2 format. Use the web editor, REST API, or n8n integration to format Telegram bot messages.";
+
 export const metadata: Metadata = {
-  title: "Markdown to Telegram MarkdownV2 Converter",
-  description:
-    "Built using telegramify-markdown and Cloudflare Workers & Pages. Built by projectstain.dev",
+  metadataBase: new URL(siteUrl),
+  title,
+  description,
+  keywords: [
+    "markdown to telegram converter",
+    "markdown to telegram",
+    "telegram markdown converter",
+    "telegram markdownv2",
+    "telegram markdownv2 converter",
+    "convert markdown to telegram",
+    "telegram bot markdown",
+    "telegram message formatter",
+    "telegramify markdown",
+    "md to telegram",
+    "md2tg",
+    "markdown to telegram api",
+    "telegram formatting tool",
+  ],
+  authors: [{ name: "projectstain.dev", url: "https://www.projectstain.dev" }],
+  creator: "projectstain.dev",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    url: siteUrl,
+    title,
+    description,
+    siteName,
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary",
+    title,
+    description,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-snippet": -1,
+      "max-image-preview": "large",
+      "max-video-preview": -1,
+    },
+  },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "Markdown to Telegram Converter",
+  alternateName: "md2tg",
+  url: siteUrl,
+  description,
+  applicationCategory: "UtilityApplication",
+  operatingSystem: "Any",
+  offers: {
+    "@type": "Offer",
+    price: "0",
+    priceCurrency: "USD",
+  },
+  featureList: [
+    "Convert Markdown to Telegram MarkdownV2",
+    "REST API for programmatic access",
+    "n8n workflow integration",
+    "Real-time conversion",
+    "Copy to clipboard",
+  ],
 };
 
 export default function RootLayout({
@@ -26,6 +99,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" data-theme="wireframe">
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      </head>
       <GoogleAnalytics />
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
