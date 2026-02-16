@@ -46,26 +46,35 @@ export default function Home() {
 
   return (
     <main className="flex min-h-screen flex-col items-center p-4 lg:p-24 bg-base-200">
-      <div className="w-full max-w-5xl">
-        <div className="flex flex-col md:flex-row items-center justify-center mb-8 gap-4">
+      {/* Hero section with primary keyword in h1 */}
+      <header className="w-full max-w-5xl">
+        <div className="flex flex-col md:flex-row items-center justify-center mb-4 gap-4">
           <Image
             src={"/icon-192.png"}
             width={50}
             height={50}
-            alt="md2tg icon"
+            alt="md2tg — Markdown to Telegram Converter"
           />
           <h1 className="text-2xl md:text-4xl font-bold text-center">
-            Markdown to Telegram MarkdownV2 Converter
+            Markdown to Telegram Converter
           </h1>
         </div>
+        <p className="text-center text-base-content/70 mb-8 max-w-2xl mx-auto">
+          Convert standard Markdown to Telegram MarkdownV2 format instantly.
+          Paste your Markdown, hit convert, and copy the result — ready to use
+          with the Telegram Bot API.
+        </p>
+      </header>
 
+      {/* Converter tool section */}
+      <section aria-label="Markdown to Telegram converter tool" className="w-full max-w-5xl">
         <div className="flex flex-col gap-2 md:grid md:grid-cols-3 md:grid-rows-1 items-center justify-center">
           {/* Input TextArea */}
           <fieldset className="fieldset w-full">
             <legend className="fieldset-legend">Raw Markdown</legend>
             <textarea
               className="textarea h-48 border-2 w-full"
-              placeholder="input here"
+              placeholder="Paste your Markdown here..."
               value={inputText}
               onChange={(e) => setInputText(e.target.value)}
             ></textarea>
@@ -101,9 +110,16 @@ export default function Home() {
             </button>
           </fieldset>
         </div>
-      </div>
-      <div className="w-full max-w-5xl mt-10">
-        <div className="divider text-2xl">Use via API</div>
+      </section>
+
+      {/* Integration sections */}
+      <section className="w-full max-w-5xl mt-10">
+        <h2 className="divider text-2xl">Use via API</h2>
+        <p className="text-base-content/70 mb-4">
+          Integrate the markdown to Telegram converter directly into your
+          application with a simple POST request. Send Markdown and receive
+          properly escaped MarkdownV2 ready for the Telegram Bot API.
+        </p>
         <div className="my-10">
           <div className="mockup-code">
             <pre data-prefix="$">
@@ -113,12 +129,129 @@ export default function Home() {
             </pre>
           </div>
         </div>
-        <div className="divider text-2xl">Use via n8n</div>
+        <h2 className="divider text-2xl">Use via n8n</h2>
+        <p className="text-base-content/70 mb-4">
+          Automate Telegram message formatting in your n8n workflows. The
+          converter works as an HTTP Request node so you can process Markdown
+          content before sending it to Telegram.
+        </p>
         <div className="my-10">
           <N8nDemo />
         </div>
-      </div>
-      <footer className="footer footer-center p-10 bg-base-200 text-base-content rounded">
+      </section>
+
+      {/* SEO content section */}
+      <section className="w-full max-w-5xl mt-10">
+        <h2 className="text-2xl font-bold mb-4">
+          Why Use a Markdown to Telegram Converter?
+        </h2>
+        <div className="grid md:grid-cols-3 gap-6">
+          <article className="card bg-base-100 shadow-sm">
+            <div className="card-body">
+              <h3 className="card-title text-lg">Automatic Escaping</h3>
+              <p>
+                Telegram MarkdownV2 requires special characters like{" "}
+                <code>.</code>, <code>!</code>, and <code>-</code> to be escaped
+                with backslashes. This converter handles all escaping
+                automatically so your messages render correctly.
+              </p>
+            </div>
+          </article>
+          <article className="card bg-base-100 shadow-sm">
+            <div className="card-body">
+              <h3 className="card-title text-lg">Telegram Bot API Ready</h3>
+              <p>
+                The output is fully compatible with Telegram&apos;s{" "}
+                <code>sendMessage</code> API using{" "}
+                <code>parse_mode: &quot;MarkdownV2&quot;</code>. Convert your
+                content once and send it directly to any Telegram chat or
+                channel.
+              </p>
+            </div>
+          </article>
+          <article className="card bg-base-100 shadow-sm">
+            <div className="card-body">
+              <h3 className="card-title text-lg">API &amp; Automation</h3>
+              <p>
+                Beyond the web interface, md2tg provides a free REST API and n8n
+                integration. Automate your Telegram bot content pipeline with a
+                single HTTP call.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      {/* FAQ section for long-tail keywords */}
+      <section className="w-full max-w-5xl mt-10">
+        <h2 className="text-2xl font-bold mb-4">Frequently Asked Questions</h2>
+        <div className="space-y-4">
+          <details className="collapse collapse-arrow bg-base-100">
+            <summary className="collapse-title font-medium">
+              What is Telegram MarkdownV2?
+            </summary>
+            <div className="collapse-content text-base-content/80">
+              <p>
+                MarkdownV2 is Telegram&apos;s formatting syntax for bot messages.
+                It supports bold, italic, underline, strikethrough, spoilers,
+                inline code, code blocks, and links — but requires special
+                characters to be escaped with a backslash. This converter
+                handles the escaping automatically.
+              </p>
+            </div>
+          </details>
+          <details className="collapse collapse-arrow bg-base-100">
+            <summary className="collapse-title font-medium">
+              How do I convert Markdown to Telegram format?
+            </summary>
+            <div className="collapse-content text-base-content/80">
+              <p>
+                Paste your standard Markdown into the input field above and
+                click &quot;Convert.&quot; The tool instantly transforms it into
+                Telegram-compatible MarkdownV2 with all necessary character
+                escaping applied. Copy the result and use it with the Telegram
+                Bot API.
+              </p>
+            </div>
+          </details>
+          <details className="collapse collapse-arrow bg-base-100">
+            <summary className="collapse-title font-medium">
+              Can I use the markdown to Telegram converter API for free?
+            </summary>
+            <div className="collapse-content text-base-content/80">
+              <p>
+                Yes. The md2tg REST API is free to use. Send a POST request to{" "}
+                <code>https://api.md2tg.projectstain.dev/</code> with your
+                Markdown content and receive the converted MarkdownV2 in the
+                response. There are no API keys or sign-ups required.
+              </p>
+            </div>
+          </details>
+          <details className="collapse collapse-arrow bg-base-100">
+            <summary className="collapse-title font-medium">
+              Which Markdown features are supported?
+            </summary>
+            <div className="collapse-content text-base-content/80">
+              <p>
+                The converter supports headings, bold, italic, strikethrough,
+                inline code, code blocks with language syntax, links, and nested
+                formatting. It uses the{" "}
+                <Link
+                  href="https://www.npmjs.com/package/telegramify-markdown"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="link"
+                >
+                  telegramify-markdown
+                </Link>{" "}
+                library under the hood for accurate conversion.
+              </p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <footer className="footer footer-center p-10 bg-base-200 text-base-content rounded mt-10">
         <aside>
           <p>
             Built using{" "}
