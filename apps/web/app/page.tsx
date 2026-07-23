@@ -287,12 +287,30 @@ export default function Home() {
             <br />
             Built by{" "}
             <Link
-              href="https://www.projectstain.dev"
+              href="https://reallyniceday.com/projects/"
               target="_blank"
               rel="noopener noreferrer"
               className="link"
             >
-              projectstain.dev
+              Stan @ ReallyNiceDay
+            </Link>
+            {" — "}check out my other projects:{" "}
+            <Link
+              href="https://mocky.pro?ref=md2tg"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link"
+            >
+              Mocky.pro
+            </Link>{" "}
+            &{" "}
+            <Link
+              href="https://www.peekatube.com?ref=md2tg"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link"
+            >
+              PeekaTube
             </Link>
           </p>
         </aside>
