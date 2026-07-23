@@ -129,7 +129,7 @@ export default function Home() {
             </pre>
           </div>
         </div>
-        <h2 className="divider text-2xl">Use via n8n</h2>
+        <h2 className="divider text-2xl" id="use-via-n8n">Use via n8n</h2>
         <p className="text-base-content/70 mb-4">
           Automate Telegram message formatting in your n8n workflows. The
           converter works as an HTTP Request node so you can process Markdown
@@ -249,6 +249,28 @@ export default function Home() {
             </div>
           </details>
         </div>
+      </section>
+
+      {/* Guides section */}
+      <section className="w-full max-w-5xl mt-10">
+        <h2 className="text-2xl font-bold mb-4">Telegram Markdown Guides</h2>
+        <ul className="list-disc ml-5 space-y-2">
+          <li>
+            <Link href="/guides/telegram-cant-parse-entities" className="link">
+              Fix &ldquo;Bad Request: can&apos;t parse entities&rdquo;
+            </Link>
+          </li>
+          <li>
+            <Link href="/guides/telegram-markdownv2-escaping" className="link">
+              MarkdownV2 escaping: the complete reference
+            </Link>
+          </li>
+          <li>
+            <Link href="/guides/how-to-use-markdown-in-telegram" className="link">
+              How to use Markdown in Telegram
+            </Link>
+          </li>
+        </ul>
       </section>
 
       <footer className="footer footer-center p-10 bg-base-200 text-base-content rounded mt-10">

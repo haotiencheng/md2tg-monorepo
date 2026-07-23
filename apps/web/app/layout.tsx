@@ -38,8 +38,10 @@ export const metadata: Metadata = {
     "markdown to telegram api",
     "telegram formatting tool",
   ],
-  authors: [{ name: "projectstain.dev", url: "https://www.projectstain.dev" }],
-  creator: "projectstain.dev",
+  authors: [
+    { name: "Stan @ ReallyNiceDay", url: "https://reallyniceday.com/projects/" },
+  ],
+  creator: "Stan @ ReallyNiceDay",
   alternates: {
     canonical: "/",
   },
